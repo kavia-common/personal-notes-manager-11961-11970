@@ -1,0 +1,9 @@
+{
+  "name": "Personal Notes Manager",
+  "short_name": "Notes",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4FD1C5",
+  "icons": []
+}

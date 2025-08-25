@@ -1,10 +1,18 @@
 @import "tailwindcss";
 
+/* Theme Colors - light, minimal, modern */
 :root {
-  --color-primary: #000000;
-  --color-secondary: #FFFFFF;
-  --color-accent: #3B82F6;
+  /* Provided palette */
+  --color-primary: #2D3748;  /* primary text/borders */
+  --color-secondary: #4FD1C5; /* secondary accents (teal) */
+  --color-accent: #ECC94B;   /* accent (gold) */
   --color-background: #FFFFFF;
+
+  /* UI Tokens */
+  --sidebar-bg: #F7FAFC;
+  --surface: #FFFFFF;
+  --muted: #A0AEC0;
+  --ring: rgba(79, 209, 197, 0.4);
 }
 
 * {
@@ -22,5 +30,51 @@ body {
 }
 
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-feature-settings: "cv02","cv03","cv04","cv11";
+}
+
+/* Components */
+.input {
+  @apply w-full rounded-md border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2;
+  box-shadow: 0 0 0 0 var(--ring);
+}
+.input:focus {
+  box-shadow: 0 0 0 4px var(--ring);
+  border-color: var(--color-secondary);
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium transition-colors;
+}
+.btn-primary {
+  background: var(--color-secondary);
+  color: #0f172a;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-outline {
+  @apply border border-gray-300 text-gray-700;
+}
+.btn-outline:hover { background: #f3f4f6; }
+
+.card {
+  @apply rounded-lg border border-gray-200 bg-white;
+}
+
+.badge {
+  @apply rounded-full border border-gray-200 px-2 py-0.5 text-xs text-gray-600;
+}
+
+.prose {
+  @apply leading-relaxed;
+}
+
+.sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid #E2E8F0;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid #E2E8F0;
 }
